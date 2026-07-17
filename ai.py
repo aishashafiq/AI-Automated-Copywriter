@@ -1,11 +1,21 @@
-from google import genai
-from config import GEMINI_API_KEY, MODEL_NAME
+from groq import Groq
+from config import GROQ_API_KEY, MODEL_NAME
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
 
 def generate_text(prompt):
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
-    return response.text
+    try:
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
+
+        return response.choices[0].message.content
+
+    except Exception as e:
+        return f"Error:\n\n{e}"

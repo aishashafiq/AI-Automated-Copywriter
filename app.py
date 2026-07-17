@@ -85,13 +85,6 @@ top_p = st.slider(
     value=0.9,
     step=0.1
 )
-# ------------------------------
-# Generate Button
-# ------------------------------
-
-# ------------------------------
-# Generate Button
-# ------------------------------
 
 if st.button("🚀 Generate Marketing Copy"):
 
